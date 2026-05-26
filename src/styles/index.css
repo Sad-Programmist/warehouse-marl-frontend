@@ -1,0 +1,11 @@
+@import "./base.css";
+@import "./layout.css";
+@import "./components.css";
+@import "./forms.css";
+
+@import "./pages/account.css";
+@import "./pages/comparison.css";
+@import "./pages/simulation.css";
+@import "./pages/maps.css";
+@import "./pages/experiments.css";
+@import "./pages/runs.css";

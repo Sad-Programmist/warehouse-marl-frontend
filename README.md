@@ -1,70 +1,352 @@
-# Getting Started with Create React App
+# Frontend Warehouse MARL
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Frontend Warehouse MARL — клиентская часть веб-приложения для решения задач складской логистики с применением алгоритмов обучения с подкреплением и мультиагентных систем.
 
-## Available Scripts
+Приложение позволяет работать с картами склада, конфигурациями экспериментов, запусками обучения, симуляцией обученных запусков и сравнением результатов.
 
-In the project directory, you can run:
+## Содержание
 
-### `npm start`
+- [Возможности](#возможности)
+- [Скриншоты](#скриншоты)
+- [Стек технологий](#стек-технологий)
+- [Структура frontend-проекта](#структура-frontend-проекта)
+- [Основные страницы](#основные-страницы)
+- [Гостевой режим и авторизация](#гостевой-режим-и-авторизация)
+- [Работа с API](#работа-с-api)
+- [WebSocket](#websocket)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Возможности
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Frontend предоставляет интерфейс для следующих сценариев:
 
-### `npm test`
+- просмотр демонстрационных данных без входа в систему;
+- регистрация и вход пользователя;
+- просмотр и создание карт склада;
+- просмотр и создание экспериментов;
+- просмотр и создание запусков обучения;
+- запуск обучения для созданного запуска;
+- просмотр статуса запуска и метрик обучения;
+- запуск симуляции завершенного запуска;
+- управление симуляцией: запуск, шаг, воспроизведение, пауза, остановка;
+- отображение состояния склада в виде сетки;
+- отображение графиков и метрик симуляции;
+- сравнение нескольких завершенных запусков;
+- управление учетной записью пользователя;
+- удаление пользовательских данных.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+В приложении нет отдельной главной страницы. После открытия приложения пользователь попадает в один из рабочих разделов, например в список карт, экспериментов или запусков, в зависимости от настроенной маршрутизации.
 
-### `npm run build`
+## Скриншоты
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+> Ниже оставлены места под скриншоты. После подготовки изображений создайте папку `docs/screenshots/` и положите туда файлы с указанными именами.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Карты склада
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+![Список карт склада](docs/screenshots/maps.png)
 
-### `npm run eject`
+### Детальная страница карты
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+![Детальная страница карты](docs/screenshots/map-details.png)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Эксперименты
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+![Список экспериментов](docs/screenshots/experiments.png)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Детальная страница эксперимента
 
-## Learn More
+![Детальная страница эксперимента](docs/screenshots/experiment-details.png)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Запуски
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+![Список запусков](docs/screenshots/runs.png)
 
-### Code Splitting
+### Создание запуска
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+![Создание запуска](docs/screenshots/run-create.png)
 
-### Analyzing the Bundle Size
+### Детальная страница запуска
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+![Детальная страница запуска](docs/screenshots/run-details.png)
+![Детальная страница запуска — Графики](docs/screenshots/run-details-1.png)
+![Детальная страница запуска — Оценка](docs/screenshots/run-details-2.png)
+![Детальная страница запуска — Параметры](docs/screenshots/run-details-3.png)
+![Детальная страница запуска — Подробная сводка](docs/screenshots/run-details-4.png)
 
-### Making a Progressive Web App
+### Сравнение запусков
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+![Сравнение запусков](docs/screenshots/comparison.png)
 
-### Advanced Configuration
+### Симуляция обученного запуска
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+![Симуляция обученного запуска](docs/screenshots/simulation.png)
 
-### Deployment
+### Личный кабинет
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+![Личный кабинет](docs/screenshots/account.png)
 
-### `npm run build` fails to minify
+### Вход в систему
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+![Вход в систему](docs/screenshots/login.png)
+
+### Регистрация
+
+![Регистрация](docs/screenshots/register.png)
+
+## Стек технологий
+
+- React;
+- React Router;
+- Axios;
+- WebSocket;
+- CSS;
+- Create React App.
+
+## Структура frontend-проекта
+
+Примерная структура frontend-части:
+
+```text
+frontend/
+├── public/
+│   ├── icons/
+│   │   └── app-logo.png
+│   ├── index.html
+│   ├── manifest.json
+│   └── robots.txt
+│
+├── src/
+│   ├── api/
+│   │   ├── account.js
+│   │   ├── auth.js
+│   │   ├── client.js
+│   │   ├── comparison.js
+│   │   ├── experiments.js
+│   │   ├── maps.js
+│   │   ├── runSimulation.js
+│   │   └── runs.js
+│   │
+│   ├── auth/
+│   │   ├── AuthContext.jsx
+│   │   ├── GuestNotice.jsx
+│   │   └── ProtectedRoute.jsx
+│   │
+│   ├── components/
+│   │   ├── layout/
+│   │   ├── ui/
+│   │   ├── ComparisonLineChart.jsx
+│   │   ├── MetricsLineChart.jsx
+│   │   └── SimulationGrid.jsx
+│   │
+│   ├── hooks/
+│   │   └── useSimulationWebSocket.js
+│   │
+│   ├── pages/
+│   │   ├── AccountPage.jsx
+│   │   ├── ComparisonPage.jsx
+│   │   ├── ExperimentDetailsPage.jsx
+│   │   ├── ExperimentsPage.jsx
+│   │   ├── LoginPage.jsx
+│   │   ├── MapDetailsPage.jsx
+│   │   ├── MapsPage.jsx
+│   │   ├── RegisterPage.jsx
+│   │   ├── RunCreatePage.jsx
+│   │   ├── RunDetailsPage.jsx
+│   │   ├── RunsPage.jsx
+│   │   └── SimulationPage.jsx
+│   │
+│   ├── styles/
+│   │   ├── pages/
+│   │   ├── components.css
+│   │   ├── layout.css
+│   │   └── styles.css
+│   │
+│   ├── App.js
+│   └── index.js
+│
+├── package.json
+└── README.md
+```
+
+Фактическая структура может немного отличаться, но логика разделения такая:
+
+- `api/` — функции для работы с backend;
+- `auth/` — контекст авторизации, защищенные маршруты и уведомления для гостя;
+- `components/` — переиспользуемые компоненты;
+- `pages/` — страницы приложения;
+- `styles/` — общие стили и стили страниц;
+- `hooks/` — пользовательские React-хуки.
+
+## Основные страницы
+
+### Карты склада
+
+Раздел карт используется для просмотра и создания складских карт.
+
+Пользователь может:
+
+- просматривать список доступных карт;
+- открывать детальную страницу карты;
+- создавать собственные карты;
+- работать с демонстрационными картами в режиме просмотра.
+
+Демонстрационные карты защищены от изменения и удаления.
+
+### Эксперименты
+
+Раздел экспериментов используется для настройки конфигураций обучения.
+
+Эксперимент содержит:
+
+- выбранную карту;
+- алгоритм обучения;
+- параметры среды;
+- параметры обучения.
+
+Эксперимент сам по себе не симулируется. Симуляция выполняется только для конкретного завершенного запуска.
+
+### Запуски
+
+Раздел запусков используется для создания и контроля запусков обучения.
+
+Пользователь может:
+
+- создать запуск на основе эксперимента;
+- запустить обучение;
+- просмотреть статус запуска;
+- открыть детальную страницу запуска;
+- посмотреть итоговые метрики;
+- перейти к симуляции, если запуск завершен и содержит контрольную точку.
+
+### Симуляция
+
+Страница симуляции предназначена для управления симуляцией обученного запуска.
+
+На странице доступны:
+
+- выбор завершенного запуска;
+- запуск симуляции;
+- пошаговое выполнение;
+- воспроизведение;
+- пауза;
+- остановка;
+- визуализация складской сетки;
+- отображение текущих метрик;
+- графики изменения метрик.
+
+Симуляция эксперимента не используется. Это важное архитектурное правило проекта: симуляция возможна только для запуска, потому что именно запуск содержит результат обучения и контрольную точку модели.
+
+### Сравнение запусков
+
+Страница сравнения используется для анализа результатов нескольких завершенных запусков.
+
+Пользователь может:
+
+- выбрать два или более завершенных запуска;
+- сравнить итоговые показатели в таблице;
+- увидеть подсветку лучшего значения по ключевым метрикам;
+- сравнить динамику метрик на графиках.
+
+### Личный кабинет
+
+Личный кабинет содержит информацию об учетной записи пользователя и действия с пользовательскими данными.
+
+## Гостевой режим и авторизация
+
+Приложение поддерживает два режима работы.
+
+### Гостевой режим
+
+Гость может просматривать демонстрационные данные:
+
+- карты;
+- эксперименты;
+- запуски;
+- симуляции доступных запусков;
+- сравнение доступных запусков.
+
+Гость не может создавать, изменять или удалять объекты.
+
+### Авторизованный пользователь
+
+После входа пользователь может:
+
+- создавать собственные карты;
+- создавать собственные эксперименты;
+- создавать запуски;
+- запускать обучение;
+- просматривать собственные и демонстрационные данные;
+- удалять собственные данные.
+
+Авторизация хранится через access token. Токен добавляется в заголовок запросов к API.
+
+## Работа с API
+
+Все HTTP-запросы выполняются через общий Axios-клиент:
+
+```text
+src/api/client.js
+```
+
+Клиент отвечает за:
+
+- базовый URL backend;
+- добавление `Authorization: Bearer <token>`;
+- очистку сессии при ошибке авторизации;
+- построение WebSocket URL.
+
+Пример переменной окружения:
+
+```env
+REACT_APP_API_BASE_URL=http://127.0.0.1:8000
+```
+
+Все API-запросы должны использовать префикс `/api`.
+
+Примеры:
+
+```text
+/api/maps
+/api/experiments
+/api/runs
+/api/runs/{run_id}/simulation/start
+```
+
+## WebSocket
+
+WebSocket используется для обновления состояния симуляции в реальном времени.
+
+Файл подключения:
+
+```text
+src/hooks/useSimulationWebSocket.js
+```
+
+Файл API для симуляции запуска:
+
+```text
+src/api/runSimulation.js
+```
+
+Адрес WebSocket строится через общий helper из `client.js`, чтобы корректно учитывать backend URL, протокол и токен авторизации.
+
+Пример итогового адреса:
+
+```text
+ws://127.0.0.1:8000/api/runs/{run_id}/simulation/ws
+```
+
+Для авторизованного пользователя токен добавляется в query-параметр:
+
+```text
+ws://127.0.0.1:8000/api/runs/{run_id}/simulation/ws?token=<access_token>
+```
+
+Основные события WebSocket:
+
+```text
+simulation_started
+simulation_tick
+metrics_update
+simulation_status
+simulation_cleared
+```
